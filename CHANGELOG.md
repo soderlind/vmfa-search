@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Minimum WordPress version is now 7.0.
 - Updated dependencies, including Action Scheduler 4.2, Pest 5, Vitest 5 and jsdom 30.
 - Updated GitHub Actions (actions/checkout v7).
 
