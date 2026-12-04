@@ -2,7 +2,7 @@
 Contributors: PerS
 Tags: media, search, media library, folders, loupe
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.1.0
 Requires PHP: 8.3
 License: GPLv2 or later
