@@ -14,6 +14,7 @@ defined( 'ABSPATH' ) || exit;
 use Loupe\Loupe\Configuration;
 use Loupe\Loupe\Loupe;
 use Loupe\Loupe\LoupeFactory;
+use Loupe\Loupe\SearchParameters;
 use VmfaSearch\Search\SearchService;
 
 /**
@@ -24,6 +25,8 @@ use VmfaSearch\Search\SearchService;
  * the Loupe Search plugin, but manages its own schema, directory, and lifecycle.
  */
 final class MediaIndex {
+
+	private const LOUPE_SEARCH_PREFIX = 'Soderlind\\Plugin\\LoupeSearch\\Vendor\\';
 
 	private ?Loupe $loupe = null;
 
@@ -36,7 +39,28 @@ final class MediaIndex {
 	 * @return bool
 	 */
 	public function is_available(): bool {
+		self::alias_prefixed_loupe_classes();
+
 		return class_exists( LoupeFactory::class ) && class_exists( Configuration::class );
+	}
+
+	/**
+	 * Map the Loupe classes this plugin uses to Loupe Search's scoped copies.
+	 *
+	 * Loupe Search 1.7+ ships Loupe under a Strauss prefix, so the unprefixed
+	 * names only exist when some other package provides them.
+	 *
+	 * @return void
+	 */
+	private static function alias_prefixed_loupe_classes(): void {
+		$classes = [ Configuration::class, Loupe::class, LoupeFactory::class, SearchParameters::class ];
+
+		foreach ( $classes as $class ) {
+			$prefixed = self::LOUPE_SEARCH_PREFIX . $class;
+			if ( ! class_exists( $class ) && class_exists( $prefixed ) ) {
+				class_alias( $prefixed, $class );
+			}
+		}
 	}
 
 	/**
@@ -67,6 +91,8 @@ final class MediaIndex {
 		if ( $this->loupe instanceof Loupe ) {
 			return $this->loupe;
 		}
+
+		self::alias_prefixed_loupe_classes();
 
 		$path = $this->get_index_path();
 		wp_mkdir_p( $path );
