@@ -2,8 +2,8 @@
 Contributors: PerS
 Tags: media, search, media library, folders, loupe
 Requires at least: 6.8
-Tested up to: 7.1
-Stable tag: 1.1.0
+Tested up to: 7.2
+Stable tag: 1.1.1
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -76,6 +76,9 @@ Then go to **Media > VMF Settings > Search** and click **Rebuild media index**.
 Media search falls back to WordPress' default search and a notice is shown. Your index is kept, so reactivating Loupe Search restores typo-tolerant search without a rebuild.
 
 == Changelog ==
+
+= 1.1.1 =
+* Changed: Tested up to WordPress 7.2.
 
 = 1.1.0 =
 * Changed: Styles use WordPress Design System tokens, so the UI follows WordPress 7 styling. On WordPress 6.8–6.9 with Virtual Media Folders 2.2.0+, the classic admin palette is used.
