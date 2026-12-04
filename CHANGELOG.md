@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.2] - 2026-12-04
+
+### Fixed
+
+- Detects the prefixed Loupe library shipped by Loupe Search 1.7+, so the Loupe-powered media search works again instead of falling back to core search.
+
+### Changed
+
+- Updated dependencies, including Action Scheduler 4.2, Pest 5, Vitest 5 and jsdom 30.
+- Updated GitHub Actions (actions/checkout v7).
+
 ## [1.1.1] - 2026-12-04
 
 ### Changed
