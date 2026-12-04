@@ -4,7 +4,7 @@
  * Plugin URI:        https://github.com/soderlind/vmfa-search
  * Description:       Fast, typo-tolerant search for the Media Library, powered by the Loupe Search engine. Add-on for Virtual Media Folders.
  * Version:           1.1.2
- * Requires at least: 6.8
+ * Requires at least: 7.0
  * Requires PHP:      8.3
  * Requires Plugins:  virtual-media-folders, loupe-search
  * Author:            Per Soderlind

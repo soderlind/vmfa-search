@@ -1,7 +1,7 @@
 === Virtual Media Folders - Search ===
 Contributors: PerS
 Tags: media, search, media library, folders, loupe
-Requires at least: 6.8
+Requires at least: 7.0
 Tested up to: 7.2
 Stable tag: 1.1.2
 Requires PHP: 8.3
@@ -79,6 +79,7 @@ Media search falls back to WordPress' default search and a notice is shown. Your
 
 = 1.1.2 =
 * Fixed: Detects the prefixed Loupe library shipped by Loupe Search 1.7+, so the Loupe-powered media search works again instead of falling back to core search.
+* Changed: Minimum WordPress version is now 7.0.
 * Changed: Updated dependencies, including Action Scheduler 4.2, Pest 5, Vitest 5 and jsdom 30.
 
 = 1.1.1 =
